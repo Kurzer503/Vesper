@@ -1,0 +1,111 @@
+<Window x:Class="Vesper.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Vesper"
+        Icon="Assets/Vesper.ico"
+        Width="300" Height="400"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        WindowStartupLocation="Manual">
+
+    <Window.Resources>
+        <!-- Colors sampled from the Pax Dei title art. -->
+        <SolidColorBrush x:Key="PanelBrush" Color="#2B241A"/>
+        <SolidColorBrush x:Key="HoverBrush" Color="#4D402C"/>
+        <SolidColorBrush x:Key="EdgeBrush" Color="#75644D"/>
+        <SolidColorBrush x:Key="TextBrush" Color="#F2DBBA"/>
+        <SolidColorBrush x:Key="GoldBrush" Color="#E3B566"/>
+
+        <Style x:Key="PaxMenuItem" TargetType="{x:Type MenuItem}">
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type MenuItem}">
+                        <Border x:Name="Row" Background="Transparent" Padding="8,6,20,6">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock x:Name="Check" Width="20" Text="&#x2713;"
+                                           Foreground="{StaticResource GoldBrush}"
+                                           Visibility="Hidden"/>
+                                <ContentPresenter ContentSource="Header"/>
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="Row" Property="Background" Value="{StaticResource HoverBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Check" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Row" Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Window.ContextMenu>
+        <ContextMenu x:Name="WatchMenu" Opened="WatchMenu_Opened">
+            <ContextMenu.Template>
+                <ControlTemplate TargetType="{x:Type ContextMenu}">
+                    <Border Background="#2B241A" BorderBrush="#75644D" BorderThickness="1" Padding="0,4">
+                        <StackPanel IsItemsHost="True"/>
+                    </Border>
+                </ControlTemplate>
+            </ContextMenu.Template>
+            <MenuItem x:Name="PaxItem" Header="Pax Time" Click="Pax_Click"
+                      Style="{StaticResource PaxMenuItem}"/>
+            <MenuItem x:Name="RealItem" Header="Real Time" Click="Real_Click"
+                      Style="{StaticResource PaxMenuItem}"/>
+            <Separator>
+                <Separator.Template>
+                    <ControlTemplate TargetType="{x:Type Separator}">
+                        <Border Height="1" Background="#75644D" Margin="8,4"/>
+                    </ControlTemplate>
+                </Separator.Template>
+            </Separator>
+            <MenuItem x:Name="PinItem" Header="Toggle Pin to Front" Click="Pin_Click"
+                      Style="{StaticResource PaxMenuItem}"/>
+            <MenuItem Header="CONFIGURE" Click="Configure_Click"
+                      Style="{StaticResource PaxMenuItem}"/>
+            <MenuItem Header="Exit" Click="Exit_Click"
+                      Style="{StaticResource PaxMenuItem}"/>
+        </ContextMenu>
+    </Window.ContextMenu>
+
+    <!-- Everything is laid out in the art's own 540 x 720 pixels and scaled to
+         the window. The dial's center is 270,438. -->
+    <Viewbox x:Name="Root" Stretch="Uniform">
+        <Canvas x:Name="Stage" Width="540" Height="720">
+            <Image x:Name="DialImage" Width="372" Height="372"
+                   Canvas.Left="84" Canvas.Top="252" Stretch="Fill"
+                   RenderTransformOrigin="0.5,0.5"
+                   RenderOptions.BitmapScalingMode="HighQuality">
+                <Image.RenderTransform>
+                    <RotateTransform x:Name="DialTurn"/>
+                </Image.RenderTransform>
+            </Image>
+
+            <Image Source="Assets/case.png" Width="540" Height="720" Stretch="Fill"
+                   RenderOptions.BitmapScalingMode="HighQuality"/>
+
+            <!-- Shows the town after a zip is saved, and update progress. -->
+            <Border x:Name="TimePlate" Width="236" Height="76"
+                    Canvas.Left="152" Canvas.Top="402"
+                    Background="#F02B241A" BorderBrush="#B88F4E" BorderThickness="2.5"
+                    CornerRadius="12" Opacity="0" IsHitTestVisible="False">
+                <Viewbox StretchDirection="DownOnly" Margin="12,4">
+                    <TextBlock x:Name="TimeText" Text=""
+                               FontFamily="Georgia" FontSize="42"
+                               Foreground="#FDE7C1"/>
+                </Viewbox>
+            </Border>
+        </Canvas>
+    </Viewbox>
+</Window>

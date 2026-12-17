@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- WinForms is here for one thing only: the tray icon. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <!-- OFF on purpose. WPF and WinForms share class names (Application,
+         MessageBox, ContextMenu...). With this on, every file would see both
+         and the build would fail. -->
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!-- The version number lives here and nowhere else. -->
+    <Version>0.0.1</Version>
+    <Authors>Kurzer</Authors>
+    <Product>Vesper</Product>
+    <AssemblyName>Vesper</AssemblyName>
+    <RootNamespace>Vesper</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\Vesper.ico</ApplicationIcon>
+    <!-- WFAC010 / WFO0003: "don't set DPI in the manifest". Fine for WPF. -->
+    <NoWarn>$(NoWarn);WFAC010;WFO0003</NoWarn>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Vesper.ico" />
+    <Resource Include="Assets\case.png" />
+    <Resource Include="Assets\day.png" />
+    <Resource Include="Assets\night.png" />
+  </ItemGroup>
+
+</Project>
